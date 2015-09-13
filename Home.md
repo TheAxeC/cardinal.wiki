@@ -1,1 +1,35 @@
-Welcome to the Cardinal wiki!
+Thunderdog is written by Axel Faes and based upon Wren and Lua.
+It is a small, fast, class-based, Object Oriented scripting language written in C.
+
+```dart
+IO.println("Hello, world!")
+
+function func {
+	IO.println("let's get started")
+}
+```
+The codebase is about **10000 lines long** which keeps the language and libraries small.
+It is fully documented and easily understandable. You can skim [the whole thing][src] in one sitting.
+
+ThunderdogScript is written fairly clean.
+It's written in **warning-free standard C99**. It compiles cleanly as C99 or C++98 and onwards.
+
+Thunderdog uses a fast single-pass compiler and a simple and compact object representation. 
+Because of this, Thunderdog is **fast**. A stack based VM is used in Thunderdog. This keeps things simple and still retains
+good performance since Thunderdog is heavily focused upon function calls.
+
+Thunderdog is a class based scripting languages. There are lots of scripting languages out there,
+but many have unusual or non-existent object models like Lua. Thunderdog has **first-class objects**. 
+This to allow for a flexible scripting language.
+Thunderdog also places focus on **functional programming**. First class functions,  lazy evaluation and closures are supported. This allows scripts to 
+be written in a functional style. This comes in handy for behaviour scripts.
+
+Thunderdog implements fiber to be able to concurrently execute multiple coroutines.
+
+Thunderdog is intended for **embedding** in applications, mainly for embedding within a game engine. 
+It has no dependencies, a small standard library, and a simple but extended C API from 
+which functions and classes can be linked to Thunderdog. However it can also be used as a general
+purpose language.
+
+[src]: https://github.com/TheAxeC/ThunderDog-Script/tree/master/src
+

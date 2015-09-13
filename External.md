@@ -1,0 +1,1 @@
+For now there are no external libs for Thunderdog
