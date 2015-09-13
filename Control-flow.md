@@ -1,7 +1,7 @@
 Control flow is about branching and looping through chunks of code to determine what to execute next. 
 
 All control flow is based upon truth, deciding whether or not to do something. 
-Obviously, the boolean true is in the "true" bucket and false is in "false", but what about values of other types? The choice is ultimately arbitrary, and different languages have different rules. Thunderdogs rules follow Ruby:
+Obviously, the boolean true is in the "true" bucket and false is in "false", but what about values of other types? The choice is ultimately arbitrary, and different languages have different rules. Cardinals rules follow Ruby:
 * The boolean value `false` is false.
 * The null value `null` is false.
 * Everything else is true
@@ -91,7 +91,7 @@ while (a < 100) {
 
 ### Numeric range
 
-You can create ranges in Thunderdog:
+You can create ranges in Cardinal:
 ``` dart
 for (i in 1..100) {
     IO.print(i)

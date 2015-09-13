@@ -10,7 +10,7 @@ This creates a range from one to eight, including eight itself. If you want a ha
 ```
 This creates a range from two to five, not including five.
 
-[num]:https://github.com/TheAxeC/ThunderDog-Script/wiki/Numbers
+[num]:https://github.com/TheAxeC/Cardinal/wiki/Numbers
 ### Methods
 
 #### from
@@ -31,4 +31,4 @@ Checks if the range is inclusive or not.
 #### toString
 The string representation of the value.
 
-[seq]:https://github.com/TheAxeC/ThunderDog-Script/wiki/Sequence
+[seq]:https://github.com/TheAxeC/Cardinal/wiki/Sequence

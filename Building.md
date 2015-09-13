@@ -1,6 +1,6 @@
-## Building ThunderdogScript from source
+## Building Cardinal from source
 
-To build ThunderdogSript from source the following dependencies are required:
+To build Cardinal from source the following dependencies are required:
 - cmake
 - C99 or C++98 (or higher) Compiler
 

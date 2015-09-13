@@ -1,4 +1,4 @@
-## Thunderdog Debugger
+## Cardinal Debugger
 
 ### Usage of the Debugger
 

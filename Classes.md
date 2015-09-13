@@ -51,7 +51,7 @@ Methods can be called as soon as a class is created:
 ```
 This is only possible for anonymous classes.
 #### Signature
-Unlike most other dynamically-typed languages, in Thunderdog you can have multiple methods in a class with the same name, as long as they have a different parameter signature. In technical terms, you can overload by arity. So this class is fine:
+Unlike most other dynamically-typed languages, in Cardinal you can have multiple methods in a class with the same name, as long as they have a different parameter signature. In technical terms, you can overload by arity. So this class is fine:
 ```dart
 class Unicorn {
     study() {
@@ -65,7 +65,7 @@ class Unicorn {
 ```
 The number of arguments provided at the callsite determines which method is chosen.
 
-It's often natural to have the same conceptual operation work with different sets of arguments. In other languages, you'd define a single method for the operation and have to check for "undefined" or missing arguments. Thunderdog just treats them as different methods that you can implement separately.
+It's often natural to have the same conceptual operation work with different sets of arguments. In other languages, you'd define a single method for the operation and have to check for "undefined" or missing arguments. Cardinal just treats them as different methods that you can implement separately.
 
 Signature is a bit more than just arity. It also lets you distinguish between a method that takes an empty argument list (()) and no argument list at all:
 ```dart
@@ -110,16 +110,18 @@ This can be used to define any of these operators:
 !  ~  -
 ```
 
-Note that ``-`` can be both a prefix and infix operator. If there's a parameter list, it's the infix one, otherwise, it's prefix. Since Thunderdog supports overloading by arity, it's no problem for a class to define both.
+Note that ``-`` can be both a prefix and infix operator. If there's a parameter list, it's the infix one, otherwise, it's prefix. Since Cardinal supports overloading by arity, it's no problem for a class to define both.
 
 #### Fields
-All state stored in instances is stored inside of fields. The name of a field follows the same rules as the identifiers: they may contain letters, numbers, underscores and the At-sign. They may not begin with a number and are case sensitive. Fields are declared within a fields tag:
+All state stored in instances is stored inside of fields. The name of a field follows the same rules as the identifiers: they may contain letters, numbers, underscores and the At-sign. They may not begin with a number and are case sensitive. Fields are declared within a fields tag or declared using the field tag:
 ```dart
 class Rectangle {
     fields {
         _width
         _height
     }
+
+    public field _fieldName
 
     area { _width * _height }
 
@@ -128,14 +130,14 @@ class Rectangle {
 ```
 Here, _width and _height in the area getter refer to fields on the rectangle instance. You can think of them like this.width and this.height in other languages.
 
-When a field name appears, Thunderdog looks for the nearest enclosing class and looks up the field on the instance of that class. Field names cannot be used outside of an instance method. They can be used inside a function in a method. Thunderdog will look outside any nested functions until it finds an enclosing method.
+When a field name appears, Cardinal looks for the nearest enclosing class and looks up the field on the instance of that class. Field names cannot be used outside of an instance method. They can be used inside a function in a method. Cardinal will look outside any nested functions until it finds an enclosing method.
 
 Unlike variables, fields are implicitly declared by simply assigning to them. If you access a field before it has been initialized, its value is null.
 
-Fields need to be declared before they are used. In a single class, there may by multiple ``fields`` tags.
+Using the "public" keyword, a setter and getter will be automatically generated.
 
 #### Setters
-Thunderdog supports setters:
+Cardinal supports setters:
 ```dart
 class Student {
     fields {
@@ -219,7 +221,7 @@ new Student("Axel", "UHasselt")
 Like other methods, you can overload constructors by arity.
 
 #### Encapsulation
-All fields are private in Thunderdog. Object's fields can only be directly accessed from within methods defined on the object's class. You cannot even access fields on another instance of your own class, unlike C++ and Java. This creates full encapsulation
+All fields are private in Cardinal. Object's fields can only be directly accessed from within methods defined on the object's class. You cannot even access fields on another instance of your own class, unlike C++ and Java. This creates full encapsulation
 
 If you want to make a property of an object visible, you need to define a getter to expose it:
 ```dart
@@ -237,7 +239,7 @@ class Rectangle {
   height=(value) { _height = value }
 }
 ```
-There is no such thing as visibility keywords in Thunderdog. All fields are private and all methods are public. 
+There is no such thing as visibility keywords in Cardinal. All fields are private and all methods are public. 
 
 #### Metaclasses
 A is a class that inherits from base class ``Class``. It contains the static methods from A, aswell as the instance methods from Class.
@@ -288,6 +290,9 @@ class Foo {
     fields {
         static __a
     }
+
+    static field _b
+
     // Set the static field in a static method
     static set(a) {
         __a = a
@@ -307,9 +312,9 @@ class Foo {
 Just like instance fields, static fields are initially null. However, they can be initialised within a ``pre`` method.
 
 #### Inheritance
-A class can inherit from a "parent" or superclass. In fact, Thunderdog allows multiple inheritance. When you invoke a method on an object of some class, if it can't be found, it walks up the chain of superclasses looking for it there. 
+A class can inherit from a "parent" or superclass. In fact, Cardinal allows multiple inheritance. When you invoke a method on an object of some class, if it can't be found, it walks up the chain of superclasses looking for it there. 
 
-Multiple inheritance might be dangerous. However Thunderdog deals with them quite effectively. The "extends and implements" model from Java is one way to deal with multiple inheritance. But due to the dynamic behaviour of Thunderdog, I thought it would be nice to have multiple inheritance.
+Multiple inheritance might be dangerous. However Cardinal deals with them quite effectively. The "extends and implements" model from Java is one way to deal with multiple inheritance. But due to the dynamic behaviour of Cardinal, I thought it would be nice to have multiple inheritance.
 
 By default, any new class inherits from Object, which is the superclass from which all other classes ultimately descend. You can specify a different parent class using is when you declare the class:
 ```dart
@@ -331,7 +336,7 @@ class B is A {}
 class C is A {}
 class D is B,C {}
 ```
-Thunderdog solves this by it's copy down inheritance. When B is created, all methods from A are copied into B. When C is created, all methods from A are copied into B.  When we create D, all methods from C are copied into D, then all methods from B are copied into D. After this, all methods from D are bound. So methods that have the same signature, or methods that are inherited from the same class, just override one another. 
+Cardinal solves this by it's copy down inheritance. When B is created, all methods from A are copied into B. When C is created, all methods from A are copied into B.  When we create D, all methods from C are copied into D, then all methods from B are copied into D. After this, all methods from D are bound. So methods that have the same signature, or methods that are inherited from the same class, just override one another. 
 
 ```dart
 class A {
@@ -351,7 +356,7 @@ The overriding happens from right to left.
 The above example print out: ``B``. 
 
 #### Method parsing rules
-Because Thunderdog is dynamic and doesn't limit how you should name things, conflicts can happen.
+Because Cardinal is dynamic and doesn't limit how you should name things, conflicts can happen.
 ```dart
 class Student {
     fields {
@@ -389,6 +394,18 @@ class A {
 ```
 
 Another side effect is that you can only use global variables that start with an uppercase letter inside methods.
+
+### Dynamic class
+
+```dart
+class A {
+    
+}
+
+class A {
+    // Adds methods to the original class A
+    // If there are fields within this declaration, a new class A will be created
+}
 
 ### Methods
 #### name

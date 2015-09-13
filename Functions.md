@@ -1,7 +1,7 @@
 ## The ``Fn`` class
 
 No self-respecting language today can get by without functions—first class little pieces of code. 
-Functions are objects like everything else in Thunderdog, they are instances of the Fn class.
+Functions are objects like everything else in Cardinal, they are instances of the Fn class.
 
 #### What are functions?
 Most of the time you create a function just to pass it to some method. Taking a page from Ruby, a function is created by passing a block argument to a method. At its simplest, it looks like this:
@@ -124,4 +124,4 @@ The String representation of the function.
 Executes the function with the given parameters.
 The amount of parameters has to match the arity of the function.
 
-[syntax]:https://github.com/TheAxeC/ThunderDog-Script/wiki/Basic-syntax
+[syntax]:https://github.com/TheAxeC/Cardinal/wiki/Basic-syntax

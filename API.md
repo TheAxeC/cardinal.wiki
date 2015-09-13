@@ -1,33 +1,33 @@
-The Embedded C-API for Thunderdog script.
+The Embedded C-API for Cardinal.
 
 ### VM creation:
 
-``UDogVM`` contains all data from the VM.
+``CardinalVM`` contains all data from the VM.
 
-``UDogValue`` represents an exposed object from the VM
+``CardinalValue`` represents an exposed object from the VM
 
 #### VM Configuration
 
 The VM uses a configuration struct which contains the required data to start up:
-UDogConfiguration:
+CardinalConfiguration:
 
 * reallocateFn: default NULL
-    * void* (*udogReallocateFn)(void* memory, size_t oldSize, size_t newSize)
-    * The callback UDog will use to allocate, reallocate, and deallocate memory.
+    * void* (*cardinalReallocateFn)(void* memory, size_t oldSize, size_t newSize)
+    * The callback Cardinal will use to allocate, reallocate, and deallocate memory.
 * printFn: default NULL
-    * int (*udogPrintCallBack)(const char* format, ...)
+    * int (*cardinalPrintCallBack)(const char* format, ...)
     * The callback function used for the printing
 * debugCallback: default NULL
-    * void (*udogCallBack) (UDogVM* vm)
+    * void (*cardinalCallBack) (CardinalVM* vm)
     * The callback function used for the debugger
 * loadModuleFn: default NULL
-    * UDogValue* (*udogLoadModuleFn)(UDogVM* vm, const char* name)
+    * CardinalValue* (*cardinalLoadModuleFn)(CardinalVM* vm, const char* name)
     * The callback Udog uses to load a module.
     * If a module with the given name could not be found by the embedder, it should return NULL and Udog will report that as a runtime error.
 * heapGrowthPercent: default 0
-	* UDog will grow (and shrink) the heap automatically as the number of bytes
+	* Cardinal will grow (and shrink) the heap automatically as the number of bytes
 	remaining in use after a collection changes. This number determines the
-	amount of additional memory UDog will use after a collection, as a
+	amount of additional memory Cardinal will use after a collection, as a
 	percentage of the current heap size.
        * default to 50
 * minHeapSize: default 0
@@ -36,7 +36,7 @@ UDogConfiguration:
 	back to a usable size.
         * defaults to 1mb
 * initialHeapSize: default 0
-	* The number of bytes UDog will allocate before triggering the first garbage
+	* The number of bytes Cardinal will allocate before triggering the first garbage
 	collection.
 	* defaults to 10MB.
 * rootDirectory: default NULL
@@ -50,19 +50,19 @@ UDogConfiguration:
 
 #### Creation functions
 
-Creates a new UDog virtual machine using the given [configuration]. UDog
+Creates a new Cardinal virtual machine using the given [configuration]. Cardinal
 will copy the configuration data, so the argument passed to this can be
 freed after calling this. If [configuration] is `NULL`, uses a default
 configuration.
 ```
-UDogVM* udogNewVM(UDogConfiguration* configuration);
+CardinalVM* cardinalNewVM(CardinalConfiguration* configuration);
 ```
 Disposes of all resources is use by [vm], which was previously created by a
-call to [udogNewVM].
+call to [cardinalNewVM].
 ```
-void udogFreeVM(UDogVM* vm);
+void cardinalFreeVM(CardinalVM* vm);
 ```
 The following functions sets the root directory:
 ```
-void setRootDirectory(UDogVM* vm, const char* path);
+void setRootDirectory(CardinalVM* vm, const char* path);
 ```

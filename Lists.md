@@ -7,7 +7,7 @@ A list is a compound object that holds a collection of elements identified by in
 ```
 Here, we've created a list of three elements. Notice that the elements don't have to be the same type.
 This class extends [sequence][seq] and is iterable. 
-[seq]:https://github.com/TheAxeC/ThunderDog-Script/wiki/Sequence
+[seq]:https://github.com/TheAxeC/Cardinal/wiki/Sequence
 
 ### Methods
 #### add(item)

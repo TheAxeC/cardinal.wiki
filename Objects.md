@@ -22,4 +22,4 @@ Returns a [method object][meth] loaded with the methodName that is given, and th
 
 #### getAllMethods()
 Returns a list of [method objects][meth], they represent all methods from the current instantiation. 
-[meth]:https://github.com/TheAxeC/ThunderDog-Script/wiki/Method
+[meth]:https://github.com/TheAxeC/Cardinal/wiki/Method

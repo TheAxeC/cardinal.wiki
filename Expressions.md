@@ -1,12 +1,12 @@
-Thunderdog is heavily object oriented. So most expressions are syntactic sugar for method calls.
+Cardinal is heavily object oriented. So most expressions are syntactic sugar for method calls.
 
 ### Literals
 
-Thunderdog has several literals. These create objects of the built-in type. The primitive [value][values] types have literal forms as do the built in collections: [lists][list] and [maps][map].
+Cardinal has several literals. These create objects of the built-in type. The primitive [value][values] types have literal forms as do the built in collections: [lists][list] and [maps][map].
 
-[values]: https://github.com/TheAxeC/ThunderDog-Script/tree/master/src
-[map]: https://github.com/TheAxeC/ThunderDog-Script/tree/master/src
-[list]: https://github.com/TheAxeC/ThunderDog-Script/tree/master/src
+[values]: https://github.com/TheAxeC/Cardinal/wiki/Values
+[map]: https://github.com/TheAxeC/Cardinal/wiki/Maps
+[list]: https://github.com/TheAxeC/Cardinal/wiki/Lists
 
 ### Methods
 
@@ -36,16 +36,16 @@ someClass.method(5, 10) {
 }
 ```
 
-Thunderdog will first evaluate the receiver and arguments of a method call.
+Cardinal will first evaluate the receiver and arguments of a method call.
 The receiver can be the result from some other method.
 
 ### Operators
 
-In Thunderdog, operators are simply method calls:
+In Cardinal, operators are simply method calls:
 ``` dart
     5 + 3
 ```
-Thunderdog calls the method `+(_)`, with argument `3`, on the receiver `5`.
+Cardinal calls the method `+(_)`, with argument `3`, on the receiver `5`.
 
 There are three prefix operators:
 ``` dart
@@ -57,7 +57,7 @@ The others are infix operators:
 ```
 Most of these operators probably look familiar. The .. and ... operators are "range" operators. 
 
-Because the operators are handled as method calls, they can be overridden by a class. In other words, Thunderdog supports operator overloading.
+Because the operators are handled as method calls, they can be overridden by a class. In other words, Cardinal supports operator overloading.
 
 #### Assignment operator 
 

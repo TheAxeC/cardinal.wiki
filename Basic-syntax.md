@@ -1,9 +1,9 @@
-Thunderdog script uses ".tus" as their file extension. These files are plain text files.
-Thunderdog will convert these files into bytecode which can be executed.
+Cardinal uses ".crd" as their file extension. These files are plain text files.
+Cardinal will convert these files into bytecode which can be executed.
 
 ### Comments
 
-Thunderdog supports the '//' and the '/* code */' syntax for comments
+Cardinal supports the '//' and the '/* code */' syntax for comments
 
 ``` dart
 // This is a line comment
@@ -16,16 +16,17 @@ Thunderdog supports the '//' and the '/* code */' syntax for comments
 
 ### Newlines
 
-Different statements are separated by newlines. Thunderdog doesn't use semicolons.
+Different statements are separated by newlines. Cardinal doesn't use semicolons.
 
 ### Identifiers and keywords
 
-Identifiers in Thunderdog may contain letters, numbers, underscores and the At-sign. They may not begin with a number and are case sensitive. Variables ending on an underscore are permitted, however Thunderdog uses and creates hidden variables during it's compilation proces. These hidden variables always end on an underscore.
+Identifiers in Cardinal may contain letters, numbers, underscores and the At-sign. They may not begin with a number and are case sensitive. Variables ending on an underscore are permitted, however Cardinal uses and creates hidden variables during it's compilation proces. These hidden variables always end on an underscore.
 
-The keywords from Thunderdog are listed below:
+The keywords from Cardinal are listed below:
 ``` dart
 break
 class
+construct
 else
 false
 for
@@ -33,7 +34,6 @@ if
 import
 in
 is
-new
 null
 return
 static
@@ -43,10 +43,13 @@ true
 var
 while
 fields
+field
 pre
 module
 function
 foreign
+public
+private
 ```
 
 ### Blocks
@@ -60,7 +63,7 @@ You can use them use them anywhere a statement is permitted. The bodies of funct
 }
 ```
 
-Thunderdog supports special one-line blocks:
+Cardinal supports special one-line blocks:
 
 ``` dart
 { "something that needs to be returned" }

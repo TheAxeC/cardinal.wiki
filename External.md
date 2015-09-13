@@ -1,1 +1,1 @@
-For now there are no external libs for Thunderdog
+For now there are no external libs for Cardinal

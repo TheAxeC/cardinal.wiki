@@ -43,7 +43,7 @@ var sPosition = str.indexOf("s")
 IO.print(str[sPosition]) // "s"
 ```
 In general, methods on strings work in terms of code units if they can do so efficiently, and otherwise deal in bytes.
-[seq]:https://github.com/TheAxeC/ThunderDog-Script/wiki/Sequence
+[seq]:https://github.com/TheAxeC/Cardinal/wiki/Sequence
 ### Static Methods
 #### String.fromCodePoint(codePoint)
 Creates a new string containing the UTF-8 encoding of codePoint.

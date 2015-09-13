@@ -1,4 +1,4 @@
-Thunderdog doesnt support the nice try-catch syntax, but it does come with Exception Handling.
+Cardinal doesnt support the nice try-catch syntax, but it does come with Exception Handling.
 There are several types of errors possible.
 
 ### Syntax errors
@@ -7,7 +7,7 @@ The first errors you're likely to run into are syntax errors. These include simp
 ```
 1 / * + 2 
 ```
-Thunderdog will detect these errors and generate an error at compile time.
+Cardinal will detect these errors and generate an error at compile time.
 In this case the error would be:
 ``` dart
   error: [main line 1] Error at '*': Expected expression.
@@ -25,7 +25,7 @@ Then it stops executing code. A runtime error implies there's a bug in your code
 
 Most of the time, runtime errors indicate a bug in your code and the best solution is to fix the bug. However, sometimes it's useful to be able to handle them at runtime.
 
-When a runtime error occurs, the current fiber is aborted. Normally, Thunderdog will also abort any fibers that invoked that one, all the way to the main fiber, and then exit the VM.
+When a runtime error occurs, the current fiber is aborted. Normally, Cardinal will also abort any fibers that invoked that one, all the way to the main fiber, and then exit the VM.
 
 However you can catch the thrown exception by using a try. This try method will then capture the exception and return it as an exception object. The called fiber can no longer be used, but any other fibers can proceed as usual. 
 

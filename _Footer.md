@@ -1,1 +1,1 @@
-Thunderdog script, a small, fast, class-based scripting language.
+Cardinal, a small, fast, class-based scripting language.

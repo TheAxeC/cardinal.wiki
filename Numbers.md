@@ -1,6 +1,6 @@
 ## The ``Num`` class
 
-Like other scripting languages, Thunderdog has a single numeric type: double-precision floating point numbers. Number literals look like you expect coming from other languages:
+Like other scripting languages, Cardinal has a single numeric type: double-precision floating point numbers. Number literals look like you expect coming from other languages:
 ```dart
 5
 15.35
@@ -76,7 +76,7 @@ var a = 123
 -a // -123
 ```
 #### -(other), +(other), /(other), *(other) operators
-The usual arithmetic operators you know and love. All of them do 64-bit floating point arithmetic. It is a runtime error if the right-hand operand is not a number. Thunderdog doesn't roll with implicit conversions.
+The usual arithmetic operators you know and love. All of them do 64-bit floating point arithmetic. It is a runtime error if the right-hand operand is not a number. Cardinal doesn't roll with implicit conversions.
 
 #### %(denominator) operator
 The floating-point remainder of this number divided by denominator.

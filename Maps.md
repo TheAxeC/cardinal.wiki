@@ -26,7 +26,7 @@ Returns true if the map contains key or false otherwise.
 The number of entries in the map.
 
 #### keys
-A Sequence that can be used to iterate over the keys in the map. Note that iteration order is undefined. All keys will be iterated over, but may be in any order, and may even change between invocations of Thunderdog.
+A Sequence that can be used to iterate over the keys in the map. Note that iteration order is undefined. All keys will be iterated over, but may be in any order, and may even change between invocations of Cardinal.
 
 #### remove(key)
 Removes [key] and the value associated with it from the map. Returns the value.
@@ -34,7 +34,7 @@ Removes [key] and the value associated with it from the map. Returns the value.
 If the key was not present, returns null.
 
 #### values
-A Sequence that can be used to iterate over the values in the map. Note that iteration order is undefined. All values will be iterated over, but may be in any order, and may even change between invocations of Thunderdog.
+A Sequence that can be used to iterate over the values in the map. Note that iteration order is undefined. All values will be iterated over, but may be in any order, and may even change between invocations of Cardinal.
 
 If multiple keys are associated with the same value, the value will appear multiple times in the sequence.
 

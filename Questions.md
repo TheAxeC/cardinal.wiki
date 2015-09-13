@@ -1,6 +1,6 @@
-### What is the purpose of Thunderdog
+### What is the purpose of Cardinal
 
-The primary purpose of Thunderdog is to be an small embeddable scripting language within the TheUnderdog Game Engine. 
+The primary purpose of Cardinal is to be an small embeddable scripting language within the TheUnderdog Game Engine. 
 
 ### Why is the language Class-based
 
@@ -29,7 +29,7 @@ Is one instruction. In a stack-based language, it would be four—push b, push c
 
 Lua used to be stack-based and switched to register-based and got a speed boost. 
 
-However, in Thunderdog nearly everything is a method call. Meaning we need to juggle with the stack a lot. The calling convention for methods requires all of their parameters to be at the top of the caller's stack so that they can become bottom of the callee's stack frame window.
+However, in Cardinal nearly everything is a method call. Meaning we need to juggle with the stack a lot. The calling convention for methods requires all of their parameters to be at the top of the caller's stack so that they can become bottom of the callee's stack frame window.
 
 It may be worth having dedicated instructions for arithmetic that special case the built-in types before falling back to user-defined operator methods (which I assume is what Lua does since they added operator overloading late in the language's development). If that happens, it may be possible to switch to register-based.
 
@@ -37,10 +37,10 @@ However having those dedicated instructions as well as having a register-based V
 
 ### How fast is the VM
 
-Thunderdog can compete with languages like lua. However lua hashmaps are very optimized, this is not the case in Thunderdog. Most performance comes from language design decisions. While it's dynamically typed and dispatched, classes are relatively statically defined. That makes a lot of things much easier. Other languages have a much more mutable object model, and cannot change that without breaking lots of existing code. Lua is very alike to Thunderdog. However lua is even more dynamic and tries very hard to be compatible across a wide range of hardware and compilers. If you have a C89 compiler for it, odds are very good that you can run Lua on it.
+Cardinal can compete with languages like lua. However lua hashmaps are very optimized, this is not the case in Cardinal. Most performance comes from language design decisions. While it's dynamically typed and dispatched, classes are relatively statically defined. That makes a lot of things much easier. Other languages have a much more mutable object model, and cannot change that without breaking lots of existing code. Lua is very alike to Cardinal. However lua is even more dynamic and tries very hard to be compatible across a wide range of hardware and compilers. If you have a C89 compiler for it, odds are very good that you can run Lua on it.
 
 #### Nan tagging 
-Thunderdog uses a technique called **[NaN-tagging][nan]**. This makes sure that any value is very compact and small. All values are stored internally as small, eight-byte double-precision floats. This is also the type used for Numbers and doesn't require conversion. 
+Cardinal uses a technique called **[NaN-tagging][nan]**. This makes sure that any value is very compact and small. All values are stored internally as small, eight-byte double-precision floats. This is also the type used for Numbers and doesn't require conversion. 
 
 To store values of other types, it turns out there's a ton of unused bits in a NaN double. You can stuff a pointer for heap-allocated objects, with room left over for special values like true, false, and null. This means numbers, bools, and null are unboxed. It also means an entire value is only eight bytes, the native word size on 64-bit machines. Smaller = faster when you take into account CPU caching and the cost of passing values around.
 
@@ -49,7 +49,7 @@ Every object is an instance of a class. Classes in turn have a well-defined synt
 
 Put all of that together and it means you can determine at compile time exactly how many fields an object has and what they are. In other languages, when you create an object, you allocate some initial memory for it, but that may have to be reallocated multiple times as fields are added and the object grows.
 
-Likewise, when you access a field in other languages, the interpreter has to look it up by name in a hash table in the object, and then maybe walk its inheritance chain if it can't find it. It must do this every time since fields may be added freely. In Thunderdog, field access is just accessing a slot in the instance by an offset known at compile time: it's just adding a few pointers.
+Likewise, when you access a field in other languages, the interpreter has to look it up by name in a hash table in the object, and then maybe walk its inheritance chain if it can't find it. It must do this every time since fields may be added freely. In Cardinal, field access is just accessing a slot in the instance by an offset known at compile time: it's just adding a few pointers.
 
 #### Copy down inheritance
 Inheritance hierarchy is **static and fixed** at class definition time. This means that we can copy down all inherited methods in the subclass when it's created since we know those will never change. Method dispatch then just requires locating the method in the class of the receiver.
@@ -63,5 +63,5 @@ Compile time is a relatively small component of a language's performance: code o
 
 The compiler is modeled after Lua's compiler. Instead of tokenizing and then parsing to create a bunch of AST structures which are then consumed and deallocated by later phases, it emits code directly during parsing. This means it does minimal memory allocation during a parse and has very little overhead.
 
-[nan]: https://github.com/TheAxeC/ThunderDog-Script/blob/master/src/vm/udog_value.h
+[nan]: https://github.com/TheAxeC/Cardinal-Script/blob/master/src/vm/udog_value.h
 [goto]: http://eli.thegreenplace.net/2012/07/12/computed-goto-for-efficient-dispatch-tables/

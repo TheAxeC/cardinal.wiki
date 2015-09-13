@@ -1,7 +1,7 @@
 You most likely want to write multi-file programs.
-For this, Thunderdog implements a module system.
+For this, Cardinal implements a module system.
 
-A file containing Thunderdog code is packed into a `module`.
+A file containing Cardinal code is packed into a `module`.
 There is no one global scope. So different files may contain top-level variables with the same name.
 
 ### Importing
@@ -80,4 +80,4 @@ A is now defined
 end a
 ```
 
-Thunderdog makes cyclic imports possible, but the programmer still needs to be careful when he/she uses cyclic imports
+Cardinal makes cyclic imports possible, but the programmer still needs to be careful when he/she uses cyclic imports

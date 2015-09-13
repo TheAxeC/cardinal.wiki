@@ -14,7 +14,7 @@ The contents of `someVar` are set to `15`.
 
 #### Scope
 
-The blocks in Thunderdog define the scope
+The blocks in Cardinal define the scope
 
 Once the `}` from a certain block is encountered all variables declared within that block will be deleted.
 Variables declared in the file (top level of the script) are `top-level` or `global variables`. All other variables are `local variables`.

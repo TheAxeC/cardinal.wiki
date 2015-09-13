@@ -1,9 +1,9 @@
 ## The ``Fiber`` class
-A lightweight coroutine. Fibers make up the core of Thunderdog Script. 
+A lightweight coroutine. Fibers make up the core of Cardinal. 
 
-They are a bit like threads except they are *cooperatively* scheduled. That means Thunderdog doesn't pause one fiber and switch to another until you tell it to. You don't have to worry about context switches at random times and all of the headaches those cause.
+They are a bit like threads except they are *cooperatively* scheduled. That means Cardinal doesn't pause one fiber and switch to another until you tell it to. You don't have to worry about context switches at random times and all of the headaches those cause.
 
-Fibers are managed entirely by Thunderdog, so they don't use OS thread resources, or require heavyweight context switches. They just need a bit of memory for their stacks. A fiber will get garbage collected like any other object when not referenced any more, so you can create them freely.
+Fibers are managed entirely by Cardinal, so they don't use OS thread resources, or require heavyweight context switches. They just need a bit of memory for their stacks. A fiber will get garbage collected like any other object when not referenced any more, so you can create them freely.
 They are lightweight enough that you can, for example, have a separate fiber for each entity in a game. 
 
 A new script will automatically be run in a fiber. 
