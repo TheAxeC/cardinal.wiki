@@ -16,6 +16,16 @@ Attempts to parse value as a decimal literal and return it as an instance of Num
 
 It is a runtime error if value is not a string.
 
+#### Num.fromStringHex(value)
+Attempts to parse value as a hexidecimal literal and return it as an instance of Num. If the number cannot be parsed null will be returned.
+
+It is a runtime error if value is not a string.
+
+#### Num.fromStringBin(value)
+Attempts to parse value as a binair literal and return it as an instance of Num. If the number cannot be parsed null will be returned.
+
+It is a runtime error if value is not a string.
+
 #### Num.pi
 The value of π.
 
