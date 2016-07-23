@@ -1,4 +1,4 @@
-Cardinal is written by Axel Faes and is an extension of ThunderdogScript.
+Cardinal is written by Axel Faes and is an extension of ThunderdogScript. It uses Wren as the base VM and adds a couple extra features.
 It is a small, fast, class-based, Object Oriented scripting language written in C.
 
 ```dart
